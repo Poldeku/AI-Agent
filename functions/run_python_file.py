@@ -27,22 +27,23 @@ def run_python_file(working_directory, file_path, args=[]):
     
 schema_run_python_file = types.FunctionDeclaration(
     name="run_python_file",
-    description="Runs a python file with provided arguments, arguments are optional. Constrained by the working directory",
+    description="Executes a Python file within the working directory and returns the output from the interpreter.",
     parameters=types.Schema(
         type=types.Type.OBJECT,
         properties={
             "file_path": types.Schema(
                 type=types.Type.STRING,
-                description="The directory to run the file from, relative to the working directory. If not provided, run file in the working directory itself.",
+                description="Path to the Python file to execute, relative to the working directory.",
             ),
             "args": types.Schema(
                 type=types.Type.ARRAY,
-                description="The arguments to pass to the function, if not provided ignore the args.",
                 items=types.Schema(
                     type=types.Type.STRING,
-                    description="A single argument string passed to the Python file"
-                )
-            )
+                    description="Optional arguments to pass to the Python file.",
+                ),
+                description="Optional arguments to pass to the Python file.",
+            ),
         },
+        required=["file_path"],
     ),
-)    
+)
